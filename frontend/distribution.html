@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distribution - Food Distribution System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional styles for distribution page */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .status-badge.Completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status-badge.Pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .status-badge.Cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .modal-header h2 {
+            margin: 0;
+            color: #333;
+        }
+        .close-modal {
+            cursor: pointer;
+            font-size: 28px;
+            color: #999;
+            transition: color 0.3s;
+        }
+        .close-modal:hover {
+            color: #333;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        .loading-spinner {
+            text-align: center;
+            padding: 20px;
+        }
+        .loading-spinner i {
+            font-size: 30px;
+            color: #667eea;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        select, input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+        }
+        select:focus, input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>FoodShare</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="donors.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Donors</span>
+                </a>
+                <a href="ngos.html" class="nav-item">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <span>NGOs</span>
+                </a>
+                <a href="food.html" class="nav-item">
+                    <i class="fas fa-utensils"></i>
+                    <span>Food Inventory</span>
+                </a>
+                <a href="beneficiaries.html" class="nav-item">
+                    <i class="fas fa-user-friends"></i>
+                    <span>Beneficiaries</span>
+                </a>
+                <a href="distribution.html" class="nav-item active">
+                    <i class="fas fa-truck"></i>
+                    <span>Distribution</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="users.html" class="nav-item">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Users</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <h1 class="page-title">Food Distribution</h1>
+                <button onclick="showAddModal()" class="btn-add">
+                    <i class="fas fa-plus"></i> New Distribution
+                </button>
+            </div>
+
+            <!-- Success/Error Messages -->
+            <div id="successMessage" class="success-message">
+                <i class="fas fa-check-circle"></i> <span id="successText"></span>
+            </div>
+            <div id="errorMessage" class="error-message">
+                <i class="fas fa-exclamation-circle"></i> <span id="errorText"></span>
+            </div>
+
+            <div class="card">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Date</th>
+                                <th>Donor</th>
+                                <th>NGO</th>
+                                <th>Food Type</th>
+                                <th>Beneficiary</th>
+                                <th>Quantity</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="distributionTable">
+                            <tr>
+                                <td colspan="8" class="loading-spinner">
+                                    <i class="fas fa-spinner"></i> Loading...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Distribution Modal -->
+    <div id="distributionModal" class="modal">
+        <div class="modal-content" style="width: 600px; max-width: 90%;">
+            <div class="modal-header">
+                <h2><i class="fas fa-truck"></i> New Food Distribution</h2>
+                <span class="close-modal" onclick="hideModal()">&times;</span>
+            </div>
+            <form id="distributionForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Donor *</label>
+                        <select id="distDonorId" required>
+                            <option value="">Loading donors...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-hand-holding-heart"></i> NGO *</label>
+                        <select id="distNGOId" required>
+                            <option value="">Loading NGOs...</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-utensils"></i> Food Item *</label>
+                        <select id="distFoodId" required>
+                            <option value="">Loading food items...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-user-friends"></i> Beneficiary *</label>
+                        <select id="distBeneficiaryId" required>
+                            <option value="">Loading beneficiaries...</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-weight-hanging"></i> Quantity (kg) *</label>
+                        <input type="number" id="distQuantity" required min="1" step="1" placeholder="Enter quantity in kg">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> Distribution Date</label>
+                        <input type="text" id="distDate" readonly value="Today" disabled style="background: #f5f5f5;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-sticky-note"></i> Notes (Optional)</label>
+                    <textarea id="distNotes" rows="3" placeholder="Add any special instructions or remarks..."></textarea>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-check"></i> Distribute Food
+                    </button>
+                    <button type="button" onclick="hideModal()" class="btn-cancel">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/distributions.js"></script>
+</body>
+</html>

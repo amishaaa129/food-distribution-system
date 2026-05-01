@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beneficiaries - Food Distribution System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>FoodShare</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="donors.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Donors</span>
+                </a>
+                <a href="ngos.html" class="nav-item">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <span>NGOs</span>
+                </a>
+                <a href="food.html" class="nav-item">
+                    <i class="fas fa-utensils"></i>
+                    <span>Food Inventory</span>
+                </a>
+                <a href="beneficiaries.html" class="nav-item active">
+                    <i class="fas fa-user-friends"></i>
+                    <span>Beneficiaries</span>
+                </a>
+                <a href="distribution.html" class="nav-item">
+                    <i class="fas fa-truck"></i>
+                    <span>Distribution</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <h1 class="page-title">Beneficiary Management</h1>
+                <button onclick="showAddModal()" class="btn-add">+ Add Beneficiary</button>
+            </div>
+
+            <div class="card">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Area</th>
+                                <th>Contact</th>
+                                <th>Age</th>
+                                <th>Family Size</th>
+                                <th>Income Group</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="beneficiariesTable">
+                            <tr><td colspan="8">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div id="beneficiaryModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Add Beneficiary</h2>
+            <form id="beneficiaryForm">
+                <input type="hidden" id="beneficiaryId">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="beneficiaryName" required>
+                </div>
+                <div class="form-group">
+                    <label>Area</label>
+                    <input type="text" id="beneficiaryArea" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="text" id="beneficiaryContact" required>
+                </div>
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" id="beneficiaryAge" required min="0" max="150">
+                </div>
+                <div class="form-group">
+                    <label>Family Size</label>
+                    <input type="number" id="beneficiaryFamilySize" min="1" value="1">
+                </div>
+                <div class="form-group">
+                    <label>Income Group</label>
+                    <select id="beneficiaryIncomeGroup">
+                        <option value="Below Poverty Line">Below Poverty Line</option>
+                        <option value="Low Income">Low Income</option>
+                        <option value="Middle Income">Middle Income</option>
+                    </select>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-submit">Save</button>
+                    <button type="button" onclick="hideModal()" class="btn-cancel">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/beneficiaries.js"></script>
+</body>
+</html>

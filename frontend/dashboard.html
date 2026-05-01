@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Food Distribution System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>FoodShare</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="donors.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Donors</span>
+                </a>
+                <a href="ngos.html" class="nav-item">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <span>NGOs</span>
+                </a>
+                <a href="food.html" class="nav-item">
+                    <i class="fas fa-utensils"></i>
+                    <span>Food Inventory</span>
+                </a>
+                <a href="beneficiaries.html" class="nav-item">
+                    <i class="fas fa-user-friends"></i>
+                    <span>Beneficiaries</span>
+                </a>
+                <a href="distribution.html" class="nav-item">
+                    <i class="fas fa-truck"></i>
+                    <span>Distribution</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="users.html" class="nav-item">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Users</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <h1 class="page-title">Dashboard</h1>
+                <div class="user-info">
+                    <i class="fas fa-user"></i>
+                    <span>Admin</span>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card-dashboard">
+                    <div class="stat-info">
+                        <h3>Total Donors</h3>
+                        <span class="number" id="totalDonors">0</span>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+                <div class="stat-card-dashboard">
+                    <div class="stat-info">
+                        <h3>Total NGOs</h3>
+                        <span class="number" id="totalNGOs">0</span>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                </div>
+                <div class="stat-card-dashboard">
+                    <div class="stat-info">
+                        <h3>Beneficiaries</h3>
+                        <span class="number" id="totalBeneficiaries">0</span>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                </div>
+                <div class="stat-card-dashboard">
+                    <div class="stat-info">
+                        <h3>Food Available (kg)</h3>
+                        <span class="number" id="totalFoodAvailable">0</span>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                </div>
+                <div class="stat-card-dashboard">
+                    <div class="stat-info">
+                        <h3>Food Distributed (kg)</h3>
+                        <span class="number" id="totalDistributed">0</span>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JOIN Query Results (as per PDF) -->
+            <div class="card">
+                <h3>📊 JOIN Operation: Donor, NGO, Food & Distribution Details</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Donor Name</th>
+                                <th>NGO Name</th>
+                                <th>Food Type</th>
+                                <th>Quantity Distributed</th>
+                            </tr>
+                        </thead>
+                        <tbody id="joinResults">
+                            <tr><td colspan="4">Loading...<\/td><\/tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Subquery Results (as per PDF) -->
+            <div class="card">
+                <h3>🔍 Subquery: Food Items Distributed More Than 15 Units</h3>
+                <div id="subqueryResults" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    Loading...
+                </div>
+            </div>
+
+            <!-- GROUP BY Results (as per PDF) -->
+            <div class="card">
+                <h3>📈 GROUP BY: NGO-wise Distribution Count</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>NGO ID</th>
+                                <th>Total Distributions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="groupByResults">
+                            <tr><td colspan="2">Loading...<\/td><\/tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- HAVING Clause Results (as per PDF) -->
+            <div class="card">
+                <h3>🎯 HAVING Clause: NGOs with More Than 3 Distributions</h3>
+                <div id="havingResults">
+                    Loading...
+                </div>
+            </div>
+
+            <!-- PL/SQL Function Result (as per PDF) -->
+            <div class="card">
+                <h3>📦 PL/SQL Function: Total Food Distributed</h3>
+                <div id="functionResult" style="font-size: 1.2rem; font-weight: bold;">
+                    Loading...
+                </div>
+            </div>
+
+            <!-- NGO Report View -->
+            <div class="card">
+                <h3>🏢 NGO Distribution Report (Database View)</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>NGO Name</th>
+                                <th>Location</th>
+                                <th>Total Distributions</th>
+                                <th>Total Food (kg)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ngoReport">
+                            <tr><td colspan="4">Loading...<\/td><\/tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Donor Contribution Report -->
+            <div class="card">
+                <h3>🤝 Donor Contribution Report (with Ranks)</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Donor Name</th>
+                                <th>Type</th>
+                                <th>Donations</th>
+                                <th>Donated (kg)</th>
+                                <th>Distributed (kg)</th>
+                                <th>Rank</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donorReport">
+                            <tr><td colspan="6">Loading...<\/td><\/tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Recent Distributions -->
+            <div class="card">
+                <h3>🕐 Recent Distributions</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Date</th>
+                                <th>Donor</th>
+                                <th>NGO</th>
+                                <th>Food Type</th>
+                                <th>Quantity (kg)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentDistributions">
+                            <tr><td colspan="6">Loading...<\/td><\/tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
